@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>OpenCollimator: free, open source star collimation for telescopes</title>
+  <meta name="description" content="OpenCollimator measures a live star image from your astronomy camera and guides you to precise telescope collimation. Free and open source (GPL-3.0) for Windows, macOS and Linux.">
+  <meta property="og:title" content="OpenCollimator">
+  <meta property="og:description" content="Free, open source, real-time star collimation for any telescope.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site">
+  <div class="wrap">
+    <a class="brand" href="./">
+      <img src="assets/icon.svg" alt="" width="28" height="28">
+      OpenCollimator
+    </a>
+    <nav class="main" aria-label="Main">
+      <a href="#features">Features</a>
+      <a href="#gear">Supported</a>
+      <a href="#download">Download</a>
+      <a href="docs.html">Documentation</a>
+      <a href="https://github.com/KMasztalerz/opencollimator">Source code</a>
+      <button class="text-btn" data-night-toggle aria-pressed="false" title="Red light mode keeps your eyes dark-adapted at the telescope">Red light mode</button>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="intro">
+    <div class="wrap">
+      <div>
+        <h1>Real-time star collimation for any telescope</h1>
+        <p class="lead">Point your camera at a star. OpenCollimator measures it live and shows which way to adjust.</p>
+        <div class="btn-row">
+          <a class="btn primary" href="#download">Download</a>
+          <a class="btn ghost" href="docs.html">Documentation</a>
+        </div>
+        <p class="small">Free and open source (GPL-3.0) · Windows, macOS, Linux</p>
+        <p class="note">Early release. Tested on hardware so far: a <strong>ZWO ASI120MC</strong> camera on macOS (Apple Silicon), with exposure, gain, offset, binning, RAW8/16 and region of interest all working. Collimating a real telescope has not been tested yet; I will do that at my telescope soon. If you try it with your own equipment, please <a href="https://github.com/KMasztalerz/opencollimator/issues">share your results</a>.</p>
+      </div>
+
+      <figure class="compare" data-compare>
+        <div class="compare-tabs" role="group" aria-label="Choose a view">
+          <button data-view="defocus" aria-pressed="true">Out of focus</button>
+          <button data-view="focus" aria-pressed="false">In focus</button>
+        </div>
+        <div class="ba" style="--pos:50%">
+          <img class="before" src="assets/defocus-before.png" alt="Simulated defocused star from a miscollimated Newtonian telescope: off-centre shadow, one side brighter">
+          <img class="after" src="assets/defocus-after.png" alt="Simulated defocused star from a collimated Newtonian telescope: concentric rings">
+          <span class="handle" aria-hidden="true"></span>
+          <span class="lbl l">Miscollimated</span><span class="lbl r">Collimated</span>
+          <input type="range" min="0" max="100" value="50" aria-label="Drag to compare miscollimated and collimated star images">
+        </div>
+        <figcaption><span class="caption">Defocused star with a tilted mirror (left) and after collimation (right).</span> Physically simulated: <a href="docs.html#simulation">how</a>.</figcaption>
+      </figure>
+    </div>
+  </div>
+
+  <section id="features">
+    <div class="wrap">
+      <h2>Features</h2>
+      <div class="grid g3">
+        <div class="item"><h3>Live and stacked</h3><p>Measured on every frame and on a steady running-average stack.</p></div>
+        <div class="item"><h3>Direction arrow</h3><p>Shows where to move, then ✓ Collimated when you're there.</p></div>
+        <div class="item"><h3>Clear metrics</h3><p>Centre offset, FWHM, roundness and one overall score.</p></div>
+        <div class="item"><h3>Find a star</h3><p>Picks a bright star, slews your GoTo mount and plate-solves or searches until it's in view.</p></div>
+        <div class="item"><h3>Focus hint</h3><p>Tells you to defocus more or less for the best ring size.</p></div>
+        <div class="item"><h3>Mount control</h3><p>Auto-centre keeps the star in place; hold N/E/S/W like a hand controller.</p></div>
+        <div class="item"><h3>Practice telescope</h3><p>Turn virtual screws on a physically simulated star, with real background stars.</p></div>
+        <div class="item"><h3>Works with other apps</h3><p>Pauses PHD2 while it moves the mount; measures images from your capture software.</p></div>
+        <div class="item"><h3>Motorised (experimental)</h3><p>Drives focuser or DIY motors on the screws.</p></div>
+      </div>
+      <figure class="shot">
+        <video src="assets/demo.mp4" poster="assets/demo-poster.jpg" controls muted loop playsinline preload="metadata" aria-label="30 second demo: a miscollimated star is defocused, collimated automatically on the practice telescope, and refocused"></video>
+      </figure>
+      <p class="small">30-second demo on the practice telescope: defocus, collimate, refocus.</p>
+      <div class="grid g3 gallery">
+        <figure><video src="assets/clip-screws.mp4" poster="assets/clip-screws.jpg" controls muted loop playsinline preload="none" aria-label="Pressing minus and plus at the practice telescope screws while the arrow shrinks to Collimated"></video><figcaption>Turning the screws to ✓ Collimated</figcaption></figure>
+        <figure><video src="assets/clip-stacked.mp4" poster="assets/clip-stacked.jpg" controls muted loop playsinline preload="none" aria-label="Live turbulence speckles, then the stacked view with a steady ring and its own arrow"></video><figcaption>Stacked view through bad seeing</figcaption></figure>
+        <figure><video src="assets/clip-find.mp4" poster="assets/clip-find.jpg" controls muted loop playsinline preload="none" aria-label="Find a star list, GoTo with spiral search finding the star, then Centre it"></video><figcaption>Find a star: GoTo and spiral search</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <section id="gear" class="alt">
+    <div class="wrap">
+      <h2>Supported</h2>
+      <div class="scroll">
+        <table>
+          <tbody>
+            <tr><th>Cameras</th><td>ASCOM, ASCOM Alpaca, ZWO ASI (native), Altair Hypercam and GPCAM (native), UVC webcams</td></tr>
+            <tr><th>Mounts</th><td>ASCOM, ASCOM Alpaca, INDI, LX200, OnStep (GoTo and pulse guiding)</td></tr>
+            <tr><th>Focusers / motors</th><td>ASCOM, ASCOM Alpaca, INDI, DIY Arduino (open protocol)</td></tr>
+            <tr><th>Plate solving</th><td>Skyshot (included) or ASTAP, optional</td></tr>
+            <tr><th>Drivers</th><td>Set up from inside the app (Menu → Drivers), downloaded from the maker's site</td></tr>
+            <tr><th>Video files</th><td>SER, AVI</td></tr>
+            <tr><th>Works alongside</th><td>PHD2 (guiding paused while the mount moves), NINA, SharpCap, FireCapture, Ekos (watch folder), local JSON API</td></tr>
+            <tr><th>Tested</th><td>ZWO ASI120MC on macOS (Apple Silicon). Other devices are untested so far.</td></tr>
+            <tr><th>Systems</th><td>Windows 10/11, macOS (Apple Silicon), Linux (x86-64)</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="small">Missing something? <a href="https://github.com/KMasztalerz/opencollimator/issues">Open an issue</a>.</p>
+    </div>
+  </section>
+
+  <section id="download">
+    <div class="wrap">
+      <h2>Download</h2>
+      <p class="sub">Latest version: <span data-version>see releases</span></p>
+      <div class="grid g3">
+        <div class="dl">
+          <h3>Windows</h3>
+          <p>Windows 10 and 11, 64-bit. Unzip and run. If SmartScreen warns, click More info → Run anyway.</p>
+          <a class="btn primary" data-asset="win.*\.zip$" href="https://github.com/KMasztalerz/opencollimator/releases/latest/download/OpenCollimator-windows-x64.zip">Download for Windows (.zip) <span data-size></span></a>
+        </div>
+        <div class="dl">
+          <h3>macOS</h3>
+          <p>Apple Silicon Macs. On an Intel Mac, install with pipx.</p>
+          <a class="btn primary" data-asset="\.dmg$" href="https://github.com/KMasztalerz/opencollimator/releases/latest/download/OpenCollimator-macos-arm64.dmg">Download for macOS <span data-size></span></a>
+        </div>
+        <div class="dl">
+          <h3>Linux</h3>
+          <p><a data-asset="linux.*\.tar\.gz$" href="https://github.com/KMasztalerz/opencollimator/releases/latest/download/OpenCollimator-linux-x64.tar.gz">Download the .tar.gz</a>, or install with <a href="https://pipx.pypa.io/">pipx</a>:</p>
+          <pre>pipx install git+https://github.com/KMasztalerz/opencollimator
+opencollimator</pre>
+        </div>
+      </div>
+      <p class="note"><strong>macOS first launch:</strong> System Settings → Privacy &amp; Security → <strong>Open Anyway</strong>. Needed once, because the app is not notarised by Apple.</p>
+    </div>
+  </section>
+
+  <section id="about">
+    <div class="wrap">
+      <h2>How this was made</h2>
+      <p class="sub">OpenCollimator was built with Claude Opus 5.5 as a working proof of concept: it works, but it was not written by hand. Improvements and forks are welcome on <a href="https://github.com/KMasztalerz/opencollimator">GitHub</a>.</p>
+    </div>
+  </section>
+
+  <section id="faq" class="alt">
+    <div class="wrap">
+      <h2>FAQ</h2>
+      <dl class="faq">
+        <dt>Is it really free?</dt>
+        <dd>Yes. GPL-3.0, no paid version.</dd>
+        <dt>Do I need special hardware?</dt>
+        <dd>No. Any camera that can see a star. A mount is optional.</dd>
+        <dt>Does it work with my other software?</dt>
+        <dd>It runs on its own, and can share devices with other apps through ASCOM Alpaca or INDI, and pauses PHD2 guiding while it moves the mount.</dd>
+        <dt>Can I help?</dt>
+        <dd>Yes, on <a href="https://github.com/KMasztalerz/opencollimator">GitHub</a>.</dd>
+      </dl>
+    </div>
+  </section>
+  <section id="sources">
+    <div class="wrap">
+      <h2>Sources</h2>
+      <p class="sub">Used to build the measurement methods and the star simulation.</p>
+      <ul class="refs">
+        <li>J. W. Goodman, <cite>Introduction to Fourier Optics</cite>, 4th ed., W. H. Freeman, 2017. Diffraction model of the star image.</li>
+        <li>H. R. Suiter, <cite>Star Testing Astronomical Telescopes</cite>, 2nd ed., Willmann-Bell, 2009. Star-test patterns and coma from miscollimation.</li>
+        <li>R. J. Noll, "Zernike polynomials and atmospheric turbulence", <cite>J. Opt. Soc. Am.</cite> 66(3), 207–211, 1976. Wavefront aberration terms.</li>
+        <li>D. L. Fried, "Optical resolution through a randomly inhomogeneous medium for very long and very short exposures", <cite>J. Opt. Soc. Am.</cite> 56(10), 1372–1379, 1966. Seeing parameter r₀.</li>
+        <li>R. G. Lane, A. Glindemann and J. C. Dainty, "Simulation of a Kolmogorov phase screen", <cite>Waves in Random Media</cite> 2(3), 209–224, 1992. Simulated seeing.</li>
+        <li><a href="https://ascom-standards.org/">ASCOM Initiative</a>: ASCOM and Alpaca device interfaces.</li>
+        <li><a href="https://www.zwoastro.com/software/">ZWO</a>: ASI camera SDK.</li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <div>OpenCollimator is free software, licensed under the GNU GPL v3 or later.<br>Website text and images: CC BY 4.0. Star images are simulated.</div>
+    <div><a href="https://github.com/KMasztalerz/opencollimator">Source code</a> · <a href="https://github.com/KMasztalerz/opencollimator/issues">Report a problem</a> · <a href="docs.html">Documentation</a></div>
+  </div>
+</footer>
+<script src="assets/site.js"></script>
+</body>
+</html>

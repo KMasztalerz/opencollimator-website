@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Documentation · OpenCollimator</title>
+  <meta name="description" content="Install, connect your camera and mount, and collimate your telescope with OpenCollimator.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site">
+  <div class="wrap">
+    <a class="brand" href="./">
+      <img src="assets/icon.svg" alt="" width="28" height="28">
+      OpenCollimator
+    </a>
+    <nav class="main" aria-label="Main">
+      <a href="./#features">Features</a>
+      <a href="./#gear">Supported</a>
+      <a href="./#download">Download</a>
+      <a href="docs.html" aria-current="page">Documentation</a>
+      <a href="https://github.com/KMasztalerz/opencollimator">Source code</a>
+      <button class="text-btn" data-night-toggle aria-pressed="false" title="Red light mode keeps your eyes dark-adapted at the telescope">Red light mode</button>
+    </nav>
+  </div>
+</header>
+
+<main id="main" class="wrap docs">
+  <aside aria-label="On this page">
+    <a href="#install">Install</a>
+    <a href="#first-run">First run</a>
+    <a href="#optics">Optics settings</a>
+    <a href="#connect">Connect camera &amp; mount</a>
+    <a href="#collimate">Collimating step by step</a>
+    <a href="#metrics">Understanding the metrics</a>
+    <a href="#find-star">Find a star</a>
+    <a href="#modes">Manual and Auto-centre</a>
+    <a href="#companion">Companion mode</a>
+    <a href="#motorised">Motorised collimation</a>
+    <a href="#tested">Tested hardware</a>
+    <a href="#troubleshooting">Troubleshooting</a>
+    <a href="#simulation">About the star images</a>
+    <a href="#contribute">Contributing</a>
+  </aside>
+
+  <article>
+    <h2 id="install">Install</h2>
+    <p>OpenCollimator is free. Download it from the <a href="./#download">download section</a> or from the <a href="https://github.com/KMasztalerz/opencollimator/releases">releases page</a>.</p>
+    <h3>Windows</h3>
+    <p>Unzip the <code>.zip</code> file and run <code>OpenCollimator.exe</code>. If a driver is missing (ZWO SDK, ZWO USB driver, Altair library or the <a href="https://ascom-standards.org/">ASCOM Platform</a>), open <strong>Menu → Drivers</strong>: the app offers to download it from the maker's own site. Your device's own ASCOM driver still comes from its maker. If Windows SmartScreen shows a warning, click <strong>More info</strong>, then <strong>Run anyway</strong>.</p>
+    <h3>macOS</h3>
+    <p>Open the <code>.dmg</code> and drag OpenCollimator to Applications. The app is not notarised by Apple, so macOS blocks it the first time:</p>
+    <ol>
+      <li>Open OpenCollimator. macOS says it can't verify the app. Click <strong>Done</strong>.</li>
+      <li>Open <strong>System Settings → Privacy &amp; Security</strong>.</li>
+      <li>Scroll down to the message about OpenCollimator and click <strong>Open Anyway</strong>.</li>
+      <li>Confirm with your password. From now on the app opens normally.</li>
+    </ol>
+    <h3>pipx (Linux, macOS and Windows)</h3>
+    <p><a href="https://pipx.pypa.io/">pipx</a> installs the app in its own environment. It needs Python 3.10 or newer.</p>
+    <pre>pipx install git+https://github.com/KMasztalerz/opencollimator
+opencollimator</pre>
+    <p>A Homebrew formula is planned. For ZWO cameras on Linux, install ZWO's udev rules so the camera can be opened without root.</p>
+
+    <h2 id="first-run">First run</h2>
+    <p>Start the app and pick <strong>Simulator</strong> at the end of the camera list. The <strong>Practice telescope</strong> panel appears: press <strong>−</strong> or <strong>+</strong> at each of the three screws and watch the arrow shrink. <strong>Miscollimate</strong> sets a random error to practise on. A simulated mount is connected too, so Auto-centre works as on a real telescope. This is the quickest way to learn what each panel does before you go outside.</p>
+    <p>Tip: at the telescope, switch to <strong>Menu → Appearance → Night (red)</strong>.</p>
+
+    <h2 id="optics">Optics settings</h2>
+    <p>In <strong>Menu → Optics…</strong>, enter your telescope's <strong>native focal length</strong>, any <strong>Barlow</strong> or reducer factor, and the camera's <strong>pixel size</strong>. OpenCollimator shows the total focal length and the image scale in arcseconds per pixel:</p>
+    <pre>image scale ["/px] = 206.265 × pixel size [µm] / focal length [mm]</pre>
+    <p>For collimation, aim for roughly <strong>0.2 to 0.5 "/px</strong>. A 2× or 3× Barlow is often useful on short focal length telescopes.</p>
+
+    <h2 id="connect">Connect camera &amp; mount</h2>
+    <ul>
+      <li><strong>Camera:</strong> pick your camera in the list at the top left (ZWO, Altair, ASCOM, Alpaca, webcam, watch folder or Simulator). Press <strong>Start</strong>, then click the star to track it. Set exposure and gain so the star's peak sits around 50 to 70% of full scale on the histogram. Under <strong>Menu → Camera → Format</strong>, RAW16 gives the best dynamic range and RAW8 higher frame rates. To replay a SER, AVI or MP4 file, use <strong>Menu → Open video</strong>.</li>
+      <li><strong>Mount (optional):</strong> choose ASCOM, Alpaca, INDI or LX200/OnStep and press <strong>Connect</strong>. Tap N, E, S or W for one guide pulse, or hold to move at the <strong>Hold speed</strong> like a hand controller; <strong>STOP</strong> halts it immediately.</li>
+    </ul>
+
+    <h2 id="collimate">Collimating step by step</h2>
+    <ol>
+      <li>Rough-collimate in daylight with a Cheshire or laser if the telescope is badly out.</li>
+      <li>Let the telescope cool down. Tube currents look exactly like miscollimation.</li>
+      <li>Point at a bright star (magnitude 1 to 3) high in the sky, and centre it.</li>
+      <li>Defocus until the star is a ring with a clear dark centre. Follow the <strong>focus hint</strong> under the star view: <em>Defocus more</em>, <em>Defocus less</em> or <em>Focus OK for collimating</em>. In the practice telescope, <strong>Best focus for collimating</strong> sets it for you.</li>
+      <li>Watch the <strong>direction arrow</strong> and <strong>ΔR</strong>. Turn one screw a small amount, wait for the smoothing to settle, and see whether ΔR shrinks. Within tolerance the target circle turns green and <strong>✓ Collimated</strong> appears.</li>
+      <li>Recentre the star after each adjustment (or let Auto-centre do it), because an off-axis star shows false miscollimation.</li>
+      <li>Reduce the defocus as you get closer, then finish in focus: aim for the lowest <strong>FWHM</strong> and the highest <strong>circularity</strong>.</li>
+      <li>Save a snapshot (<strong>Menu → Save snapshot</strong>) so you can compare next session.</li>
+    </ol>
+
+    <h2 id="metrics">Understanding the metrics</h2>
+    <table>
+      <thead><tr><th>Metric</th><th>What it measures</th><th>Goal</th></tr></thead>
+      <tbody>
+        <tr><td>ΔR (centre offset)</td><td>Distance between the centre of the outer donut and the centre of the secondary shadow, in pixels and as a % of donut radius</td><td>As close to 0 as seeing allows</td></tr>
+        <tr><td>PSF FWHM</td><td>Width of the in-focus star, in pixels and arcseconds</td><td>Smallest value</td></tr>
+        <tr><td>Circularity</td><td>How round the star or donut is (1.0 = perfect circle)</td><td>Close to 1.0</td></tr>
+        <tr><td>Stability</td><td>How much the readings scatter, in %. High values mean seeing or vibration</td><td>Low. Above about 20%, wait before adjusting</td></tr>
+        <tr><td>Collimation score</td><td>0 to 100, from centre offset and roundness</td><td>Higher is better</td></tr>
+      </tbody>
+    </table>
+    <p><strong>Smoothing</strong> (1, 2 or 3 s) averages the metrics, and the <strong>live stack</strong> is a running average of the last frames (<strong>Average last</strong>, default 50), measured on its own with its own arrow and ΔR. <strong>Stacked</strong> under the star view shows it in the main view. Use longer smoothing on nights with poor seeing. <strong>Rings+</strong> boosts faint diffraction rings near focus.</p>
+
+    <h2 id="find-star">Find a star</h2>
+    <p>At long focal lengths the camera sees a tiny patch of sky, so a GoTo usually lands next to the star. <strong>Find a star</strong> (Mount card or Menu) lists bright single stars high in the sky from a built-in catalogue. <strong>Go and search</strong> slews to one and spirals around it until it is in the frame; <strong>Centre it</strong> then moves it to the middle. Enter your optics first, so the field size is right.</p>
+    <p>With <strong>Plate solve first</strong>, one frame is solved with Skyshot (included in the downloads) or ASTAP after the GoTo. The mount is synced and the GoTo repeated, so the star usually lands in the field without a search. Skyshot's star data is downloaded only when you ask, after you accept its non-commercial terms.</p>
+
+    <h2 id="modes">Manual and Auto-centre</h2>
+    <p><strong>Manual</strong> only measures; you keep the star centred yourself. <strong>Auto-centre</strong> first calibrates the mount by nudging it and watching the star move, then keeps the star in place while you work on the screws.</p>
+
+    <h2 id="companion">Companion mode</h2>
+    <p>OpenCollimator works on its own, but it can also run next to your other software. All of these are off by default (<strong>Menu → Work with other apps</strong>):</p>
+    <ul>
+      <li><strong>PHD2:</strong> guiding is paused while Auto-centre, Find a star or STOP moves the mount, and resumed afterwards.</li>
+      <li><strong>Watch folder:</strong> choose it in the camera list to measure each new image (FITS, TIFF, PNG, JPEG) that NINA, SharpCap, FireCapture or Ekos saves.</li>
+      <li><strong>Local API:</strong> current metrics as JSON at <code>http://127.0.0.1:8765/api/v1/status</code>, for scripts and other apps.</li>
+      <li><strong>CSV log:</strong> writes the metrics to a file for later comparison.</li>
+    </ul>
+
+    <h2 id="motorised">Motorised collimation (experimental)</h2>
+    <p>Motors on the collimation screws can be driven in a closed loop until the centre offset is minimal. Supported motor drivers: ASCOM, Alpaca and INDI focusers, and a documented serial/TCP protocol (OCMP) with Arduino reference firmware for DIY builds. Start with <strong>dry run</strong>, set travel limits, and use <strong>return to start</strong> if anything looks wrong. Every move is logged.</p>
+
+    <h2 id="tested">Tested hardware</h2>
+    <table>
+      <thead><tr><th>Device</th><th>System</th><th>Result</th></tr></thead>
+      <tbody>
+        <tr><td>ZWO ASI120MC (ZWO driver)</td><td>macOS, Apple Silicon</td><td>Works: connect, exposure 0.1 ms to 1 s, gain, offset, 2×2 binning, RAW8/RAW16, region of interest</td></tr>
+      </tbody>
+    </table>
+    <p>Only the camera has been tested so far, not collimation on a real telescope. Everything else is untested on hardware. Please report your results in an <a href="https://github.com/KMasztalerz/opencollimator/issues">issue</a>, and attach the zip from <strong>Menu → Save diagnostics</strong>.</p>
+
+    <h2 id="troubleshooting">Troubleshooting</h2>
+    <ul>
+      <li><strong>No camera in the list:</strong> install the missing driver (<strong>Menu → Drivers</strong>), reconnect USB, and restart the app. On Linux check udev permissions.</li>
+      <li><strong>A hot pixel is tracked instead of the star:</strong> keep <strong>Remove hot pixels</strong> on (Image) and raise <strong>Min star size</strong> (Detection).</li>
+      <li><strong>macOS closes the app when opening a webcam:</strong> allow camera access when asked, or in System Settings → Privacy &amp; Security → Camera.</li>
+      <li><strong>Star not detected:</strong> raise exposure or gain, lower binning, or pick a brighter star. Make sure the histogram isn't clipped at either end.</li>
+      <li><strong>Numbers jump around:</strong> increase smoothing, enable live stack, wait for cooldown, and don't touch the tube while measuring.</li>
+      <li><strong>Auto-centre drifts:</strong> re-run <strong>Menu → Mount calibration</strong> after a meridian flip or after changing the camera orientation.</li>
+    </ul>
+
+    <h2 id="simulation">About the star images</h2>
+    <p>The star images on this website are computed with a standard scalar diffraction model, not drawn by hand. The app's practice telescope uses the same physics in its high-quality mode. For each wavelength the image is the squared magnitude of the Fourier transform of the pupil function (Goodman, <em>Introduction to Fourier Optics</em>):</p>
+    <pre>PSF(x, y) = | FFT{ P(u, v) · exp(2πi · W(u, v) / λ) } |²</pre>
+    <ul>
+      <li><strong>Pupil P:</strong> 203&nbsp;mm f/6 Newtonian, 25% central obstruction, four 1&nbsp;mm spider vanes.</li>
+      <li><strong>Wavefront W:</strong> Zernike defocus plus coma. On-axis coma is the main symptom of a tilted mirror (Suiter, <em>Star Testing Astronomical Telescopes</em>, ch. 9).</li>
+      <li><strong>Colour:</strong> seven wavelengths from 450 to 650&nbsp;nm, weighted by a typical sensor response.</li>
+      <li><strong>Seeing (defocused images only):</strong> Kolmogorov phase screens with r₀ = 110&nbsp;mm at 550&nbsp;nm, 24 frames averaged, image motion removed as by recentring.</li>
+      <li><strong>Camera:</strong> photon and read noise, then an asinh display stretch.</li>
+    </ul>
+    <p>The references are listed under <a href="./#sources">Sources</a>. The script is in the website repository: <a href="https://github.com/KMasztalerz/opencollimator-website/blob/main/tools/simulate_star_images.py">tools/simulate_star_images.py</a>.</p>
+
+    <h2 id="contribute">Contributing</h2>
+    <p>OpenCollimator is free software under the GNU General Public License v3 or later. Bug reports, hardware test results, documentation fixes and new drivers are all welcome on <a href="https://github.com/KMasztalerz/opencollimator">GitHub</a>. This website lives in its own repository and can be edited the same way.</p>
+  </article>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <div><strong>OpenCollimator</strong> · free software under the GNU GPL v3 or later</div>
+    <div><a href="./">Home</a> · <a href="https://github.com/KMasztalerz/opencollimator">Source code</a></div>
+  </div>
+</footer>
+<script src="assets/site.js"></script>
+</body>
+</html>
